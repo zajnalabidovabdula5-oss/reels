@@ -114,6 +114,6 @@ if(i===11){
  txt('тут интересно',1060,61,'#a4592a')
 }else subs[i].split('|').forEach((v,j)=>txt(v,1010+j*52,46,'#293d34'));g.globalAlpha=1
 g.textAlign='right';g.font='bold 34px Journal';g.fillStyle='#455a42'
-g.fillText('@znlbvabdullah',674,73)
+g.fillText('@znlbdvabdullah',674,73)
 return C.data()}
 ;(async()=>{for(let f=0;f<Math.ceil(duration*24);f++)if(!process.stdout.write(frame(f)))await new Promise(r=>process.stdout.once('drain',r))})()
