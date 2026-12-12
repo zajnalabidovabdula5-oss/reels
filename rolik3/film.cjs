@@ -94,16 +94,26 @@ tree(-.86)
 for(let o of scenes)o.list.sort((a,b)=>a[0]-b[0])
 const subs=['Оливковое дерево может жить|сотни лет.','А начинается его жизнь|с крошечного ростка.','Даже зимой олива|остаётся зелёной.','Но стоит подуть ветру,|и крона серебрится.','Так отражает свет|нижняя сторона листьев.','Весной на ветвях раскрываются|маленькие белые цветки.','У каждого цветка|всего четыре лепестка.','Из некоторых цветков|завязываются плоды.','Сначала они зелёные.|Созревая, многие темнеют|до фиолетового.','Даже если старый ствол погибнет,|у его основания могут появиться|новые побеги.','И олива снова зазеленеет.']
 function txt(str,y,size,col){g.font='bold '+size+'px Journal';g.fillStyle=col;g.textAlign='center';g.fillText(str,360,y,635)}
+const paint=require('./paint.json')
+const duration=sync[11][0]+sync[11][1]+1.55
 function frame(f){
-let t=f/24;g.drawImage(paper,0,0)
+const now=f/24
+let k=Math.max(0,Math.min(10,sync.findLastIndex(([a])=>now>=a)))
+let t=paint[k][0]+(now-sync[k][0])*((paint[k+1]?.[0]??40.6)-paint[k][0])/((k===10?duration:sync[k+1][0])-sync[k][0])
+g.drawImage(paper,0,0)
 for(let [i,o] of scenes.entries()){
 let d=t-o.at;if(d<0||t>(scenes[i+1]?.at??41)+.55)continue
 while(o.n<o.list.length&&o.list[o.n][0]<=d)o.list[o.n++][1](o.b)
 g.save();g.globalAlpha=(i?cl(d*2):1)*cl(((scenes[i+1]?.at??41)+.5-t)*2)
 g.save();g.translate(360,653);g.scale(.89+d*.011,.89+d*.011);g.rotate(.017*sin(d*.71));g.drawImage(o.c,-360,-620);g.restore()
 txt(o.title,163,68,'#304d3f');txt('Olea europaea',212,36,'#aa6531');g.restore()}
-let i=Math.max(0,sync.findLastIndex(([a])=>t>=a-.2))
-g.globalAlpha=cl((t-sync[i][0]+.2)*5)*cl(((sync[i+1]?.[0]??40.4)-t-.2)*4)
-subs[i].split('|').forEach((v,j)=>txt(v,1010+j*52,46,'#293d34'));g.globalAlpha=1
+t=now;let i=Math.max(0,sync.findLastIndex(([a])=>t>=a-.2))
+g.globalAlpha=cl((t-sync[i][0]+.2)*5)*cl(((sync[i+1]?.[0]??duration+.6)-t-.2)*4)
+if(i===11){
+ txt('Подпишись,',996,66,'#304d3f')
+ txt('тут интересно',1060,61,'#a4592a')
+}else subs[i].split('|').forEach((v,j)=>txt(v,1010+j*52,46,'#293d34'));g.globalAlpha=1
+g.textAlign='right';g.font='bold 34px Journal';g.fillStyle='#455a42'
+g.fillText('@znlbvabdullah',674,73)
 return C.data()}
-;(async()=>{for(let f=0;f<978;f++)if(!process.stdout.write(frame(f)))await new Promise(r=>process.stdout.once('drain',r))})()
+;(async()=>{for(let f=0;f<Math.ceil(duration*24);f++)if(!process.stdout.write(frame(f)))await new Promise(r=>process.stdout.once('drain',r))})()
