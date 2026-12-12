@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eo pipefail
+mkdir -p out
+node film.cjs | ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgba -s 720x1280 -r 24 -i - -i voice.wav -f lavfi -i 'anoisesrc=color=pink:duration=40.75:amplitude=0.052' -filter_complex '[0:v]noise=alls=8:allf=u[v];[2:a]lowpass=f=1050,tremolo=f=0.25:d=.5,afade=t=out:st=38:d=2.7[n];[1:a]acompressor=threshold=0.13:ratio=2:makeup=1.5[vo];[vo][n]amix=inputs=2:normalize=0[a]' -map '[v]' -map '[a]' -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -b:a 144k -movflags +faststart out/oliva.mp4
