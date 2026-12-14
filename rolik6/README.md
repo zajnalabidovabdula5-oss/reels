@@ -15,3 +15,7 @@
 ## Сборка
 
 Установите Node.js и FFmpeg с libx264, выполните `npm ci`, затем `bash render.sh`. Текст и подписи находятся в story.txt. Рисунки создаются программно в film.cjs. Шрифт Caveat распространяется по OFL. В звуковой дорожке только тихий синтезированный шум воздуха.
+
+## Черновая озвучка
+
+[Видео с голосом](out/bees-guide.mp4) и [текст по сценам](guide.txt). Для повторной генерации запустите bash guide.sh с sherpa-onnx 1.12.40, NumPy и моделью Piper ru_RU-ruslan-medium в /tmp/vits-piper-ru_RU-ruslan-medium. Корпус [RUSLAN](https://ruslan-corpus.github.io/) — CC BY-NC-SA 4.0. Для коммерческой публикации замените голос.
