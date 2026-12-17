@@ -64,7 +64,6 @@ function mouse(x,y,s){place(x,y,s,0,()=>{
  place(30,0,1,.04*sin(t*3),()=>{
  path('M-16 0 Q20 -154 149 9Q163 40 77 55Q10 70 -16 0','#d3d5ca',6)
  oval(1,-73,52,55,'#d3d5ca',6);oval(1,-72,34,36,coral)
- oval(86,-13,12,2+14*e(Math.abs(t%3-1.6)*8),I);oval(90,-17,4,4,W)
  oval(150,16,14,11,coral,4)
  path('M115 26L169 44M111 33L151 64',null,3,I)})
 })}
